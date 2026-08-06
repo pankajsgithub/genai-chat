@@ -9,7 +9,7 @@ client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
 )
 
-
+print("Test")
 def ask_gemini(question: str) -> str:
 
     prompt = f"""
