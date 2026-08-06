@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
-from models import ChatRequest, ChatResponse
+from models import ChatRequest, ChatResponse, ResetResponse
 
-from services.gemini_service import ask_gemini
+from services.gemini_service import ask_gemini, reset_chat
 
 app = FastAPI(
     title="GEN AI Chat Learning Project",
@@ -40,3 +40,16 @@ def chat(request: ChatRequest):
             status_code=500,
             detail="Something went wrong while communicating with Gemini"
         )
+
+@app.delete("/chat/{session_id}", response_model=ResetResponse)
+def delete_chat(session_id:str):
+    was_deleted = reset_chat(session_id)
+
+    if not was_deleted:
+        raise HTTPException(
+            status_code=404,
+            detail="chat session was not found"
+        )
+    return ResetResponse(
+        message=f"chat session '{session_id}' was reset"
+    )
