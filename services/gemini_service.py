@@ -21,7 +21,7 @@ def ask_gemini(question: str) -> str:
 
     prompt = f"""
     {SYSTEM_PROMPT}
-    
+
     Question:
     {question}
     """
@@ -34,4 +34,4 @@ def ask_gemini(question: str) -> str:
     except Exception as e:
 
         print(e)
-        return "Something went wrong while talking to Gemini"
+        return "Something went wrong while talking to Gemini Tool"
