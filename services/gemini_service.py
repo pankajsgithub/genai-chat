@@ -9,18 +9,29 @@ client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
 )
 
-print("Test")
 def ask_gemini(question: str) -> str:
 
-    prompt = f"""
+    SYSTEM_PROMPT = """
     You are a helpful AI tutor.
-    Explain in simple language.
+    
+    Explain concept clearly.
+    use examples whenever possible.
+    Keep answers concise.
+    """
+
+    prompt = f"""
+    {SYSTEM_PROMPT}
+    
     Question:
     {question}
     """
+    try:
+        response = client.models.generate_content(
+            model="gemini-3.5-flash",
+            contents=prompt
+        )
+        return response.text
+    except Exception as e:
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash",
-        contents=prompt
-    )
-    return response.text
+        print(e)
+        return "Something went wrong while talking to Gemini"
